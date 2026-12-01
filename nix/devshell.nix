@@ -28,5 +28,6 @@ pkgs.mkShell {
   shellHook = ''
     export GOPATH="$PWD/.go"
     export PATH="$GOPATH/bin:$PATH"
+    export GOTOOLCHAIN=local
   '';
 }

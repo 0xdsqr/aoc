@@ -11,16 +11,9 @@
     gofumpt.enable = true;
     goimports.enable = true;
 
-    # typescript / javascript
+    # typescript
     oxfmt.enable = true;
   };
 
-  settings.global.excludes = [
-    "*.lock"
-    "**/input.txt"
-    "**/input*.txt"
-    ".direnv/**"
-    ".go/**"
-    "node_modules/**"
-  ];
+  settings.global.excludes = [ "*.lock" ];
 }
