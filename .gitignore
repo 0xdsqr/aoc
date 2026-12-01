@@ -1,0 +1,22 @@
+# nix
+result
+result-*
+.direnv/
+
+# go
+.go/
+*.test
+*.out
+
+# typescript
+node_modules/
+dist/
+
+# advent of code: puzzle inputs are not to be redistributed
+input.txt
+input*.txt
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
