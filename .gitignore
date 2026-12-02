@@ -9,8 +9,5 @@ result-*
 # typescript
 node_modules/
 
-# puzzle inputs and samples: never commit
-inputs/
-
 # os
 .DS_Store
