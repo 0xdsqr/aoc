@@ -8,63 +8,47 @@ import (
 	"strings"
 )
 
-/*func MustReadLines(path string) []string {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		panic(err)
-	}
-
+func Lines(r io.Reader) ([]string, error) {
 	var lines []string
-	for line := range strings.Lines(string(data)) {
-		line := strings.TrimRight(line, "\r\n")
-		if line == "" {
-			continue
-		}
-		lines = append(lines, line)
-	}
-
-	return lines
-}*/
-
-func MustReadLine(path string) string {
-	file, err := os.Open(path)
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-
-	b, err := io.ReadAll(file)
-	if err != nil {
-		panic(err)
-	}
-	return strings.TrimRight(string(b), "\r\n")
-}
-
-func MustReadLines(path string) []string {
-	file, err := os.Open(path)
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-
-	sc := bufio.NewScanner(file)
+	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-
-	var lines []string
 	for sc.Scan() {
 		lines = append(lines, sc.Text())
 	}
-
-	if sc.Err() != nil {
-		panic(sc.Err())
-	}
-	return lines
+	return lines, sc.Err()
 }
 
-func MustAtoi(input string) int {
-	v, err := strconv.Atoi(input)
+func Line(r io.Reader) (string, error) {
+	b, err := io.ReadAll(r)
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimRight(string(b), "\r\n"), nil
+}
+
+func ReadLines(path string) ([]string, error) { return withFile(path, Lines) }
+func ReadLine(path string) (string, error)    { return withFile(path, Line) }
+
+func MustReadLines(path string) []string { return must(ReadLines(path)) }
+func MustReadLine(path string) string    { return must(ReadLine(path)) }
+
+func withFile[T any](path string, fn func(io.Reader) (T, error)) (T, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		var zero T
+		return zero, err
+	}
+	defer f.Close()
+	return fn(f)
+}
+
+func must[T any](v T, err error) T {
 	if err != nil {
 		panic(err)
 	}
 	return v
+}
+
+func MustAtoi(s string) int {
+	return must(strconv.Atoi(strings.TrimSpace(s)))
 }

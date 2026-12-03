@@ -8,62 +8,20 @@ import (
 	"github.com/0xdsqr/aoc/go/internal/input"
 )
 
+const order = "roygbv"
+
 func main() {
 	if len(os.Args) < 2 || len(os.Args) > 2 {
 		fmt.Fprintln(os.Stderr, "usage: day01 <input-file>")
 		os.Exit(1)
 	}
-	waypoints := []string{"r", "o", "y", "g", "b", "v"}
 	program := input.MustReadLine(os.Args[1])
 
-	fmt.Println("Part One:", partOne(waypoints, program))
-	fmt.Println("Part Two:", partTwo(waypoints, program))
+	fmt.Println("Part One:", partOne(program))
+	fmt.Println("Part Two:", partTwo(program))
 }
 
-func partTwo(waypoints []string, program string) int {
-	colors := make(map[string]int)
-	for color := range strings.SplitSeq(program, "") {
-		colors[color]++
-	}
-	moves := 0
-	position := 0
-	total := 0
-	for moves < len(program) {
-		look := position
-		for i := range len(waypoints) {
-			if colors[waypoints[look]] > 0 {
-				colors[waypoints[look]]--
-				position = look
-				moves++
-				total += len(waypoints) - i
-				break
-			}
-			look = (look - 1 + len(waypoints)) % len(waypoints)
-		}
-	}
-	return total
-}
-
-func partOne(waypoints []string, program string) int {
-	position := 0
-	count := 0
-	for color := range strings.SplitSeq(program, "") {
-		found := false
-		for !found {
-			position = (position + 1) % len(waypoints)
-			count++
-			if color == waypoints[position] {
-				found = true
-			}
-		}
-	}
-
-	return count
-}
-
-const order = "roygbv"
-
-func partOneFast(program string) int {
+func partOne(program string) int {
 	n := len(order)
 	position, total := 0, 0
 	for i := 0; i < len(program); i++ {
@@ -78,7 +36,7 @@ func partOneFast(program string) int {
 	return total
 }
 
-func partTwoFast(program string) int {
+func partTwo(program string) int {
 	n := len(order)
 	var counts [6]int
 	for i := 0; i < len(program); i++ {
