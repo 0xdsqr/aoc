@@ -1,10 +1,15 @@
-{ pkgs, treefmt }:
+{
+  pkgs,
+  treefmt,
+  scaffold,
+}:
 pkgs.mkShell {
   name = "aoc";
 
   packages = with pkgs; [
-    # formatting
+    # formatting + aoc-new
     treefmt
+    scaffold
 
     # go
     go

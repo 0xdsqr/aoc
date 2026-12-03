@@ -58,6 +58,20 @@
         lib.mapAttrs (_: args: pkgs.callPackage ./nix/package.nix args) (builtins.listToAttrs goDays)
       );
 
+      apps = perSystem (
+        { pkgs, ... }:
+        let
+          scaffold = pkgs.callPackage ./nix/scaffold.nix { };
+        in
+        {
+          new = {
+            type = "app";
+            program = lib.getExe scaffold;
+            meta.description = scaffold.meta.description;
+          };
+        }
+      );
+
       checks = perSystem ({ treefmt, ... }: import ./nix/checks.nix { inherit self treefmt; });
 
       devShells = perSystem (
@@ -66,6 +80,7 @@
           default = import ./nix/devshell.nix {
             inherit pkgs;
             treefmt = treefmt.config.build.wrapper;
+            scaffold = pkgs.callPackage ./nix/scaffold.nix { };
           };
         }
       );

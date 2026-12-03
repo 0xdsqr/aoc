@@ -1,0 +1,27 @@
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/0xdsqr/aoc/go/internal/input"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		fmt.Fprintln(os.Stderr, "usage: @DAY@ <input-file>")
+		os.Exit(1)
+	}
+	lines := input.MustReadLines(os.Args[1])
+
+	fmt.Println("Part One:", partOne(lines))
+	fmt.Println("Part Two:", partTwo(lines))
+}
+
+func partOne(lines []string) int {
+	return 0
+}
+
+func partTwo(lines []string) int {
+	return 0
+}
